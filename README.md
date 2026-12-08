@@ -1,32 +1,21 @@
 # Movie Theatre Reservation System
 
-A simple in-memory movie theatre reservation system in Python (stdlib only).
+Build a simple movie theatre reservation system.
 
-## Features
-- Create movies with a title and duration
-- Create screening rooms with a seating capacity
-- Schedule screenings in a room at a start time (overlapping screenings in the same room are rejected; optional cleaning buffer)
-- Retrieve scheduled screenings (filter by movie/room/time) and their available seats
-- Reserve a seat for a screening (no double booking, seat range validated)
-- Cancel a reservation
+The theatre has multiple screening rooms, each with a limited number of seats.
+Different movies can be scheduled in these rooms throughout the day.
 
-## Layout
-```
-theatre/
-  models.py   # Movie, Room, Screening, Reservation dataclasses
-  service.py  # TheatreService: all business logic, thread-safe via a lock
-  errors.py   # NotFoundError, ValidationError, ConflictError
-tests/        # unittest suite
-main.py       # small demo
-```
+The application should support the following functionality:
 
-## Run
+- Create movies with a title and duration.
+- Create screening rooms with a defined seating capacity.
+- Schedule movie screenings in a room at a specified start time.
+- Retrieve scheduled screenings and their available seats.
+- Reserve a seat for a particular screening.
+- Cancel an existing seat reservation.
+
+Starter code is in `theatre_service.py`. Run it with:
+
 ```bash
-python main.py
-python -m unittest -v
+python theatre_service.py
 ```
-
-## Possible extensions
-- REST API layer (FastAPI/Flask) on top of `TheatreService`
-- Persistence (SQLite) with a unique constraint on (screening_id, seat_number)
-- Seat holds with expiry, multi-seat bookings, row/column seat labels
